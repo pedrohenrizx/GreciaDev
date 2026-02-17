@@ -1,0 +1,48 @@
+# API de Mitologia Grega
+
+Esta é uma API leve e eficiente para acessar informações sobre deuses da mitologia grega.
+
+## Tecnologias Utilizadas
+- Node.js
+- Fastify
+- Fastify Swagger
+- Joi
+- JSON Web Token (JWT)
+
+## Endpoints
+
+### `GET /gods`
+Retorna uma lista de todos os deuses da mitologia grega.
+
+### `POST /gods`
+Adiciona um novo deus na lista, requerendo `name` e `power`.
+
+### `GET /gods/search`
+Permite filtrar deuses por `name` e `power`.
+
+### Autenticação
+A API utiliza JWT para autenticação. Um token deve ser enviado no cabeçalho Authorization.
+
+## Como Executar a API
+1. **Clone o repositório**:
+   ```
+   git clone [URL_DO_REPOSITORIO]
+   cd mitologia-grega-api
+   ```
+
+2. **Instale as dependências**:
+   ```
+   npm install
+   ```
+
+3. **Configure as variáveis de ambiente em um arquivo **`.env`**:
+   ```
+   JWT_SECRET=secreta
+   ```
+
+4. **Inicie a API**:
+   ```
+   npm start
+   ```
+
+5. **Acesse a API**: Abra o navegador e vá para `http://localhost:3000/gods`.

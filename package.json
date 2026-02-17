@@ -1,0 +1,15 @@
+{  
+  "name": "mitologia-grega-api",  
+  "version": "1.0.0",  
+  "main": "server.js",  
+  "scripts": {  
+    "start": "node server.js"  
+  },  
+  "dependencies": {
+    "fastify-swagger": "^4.0.0",
+    "jsonwebtoken": "^8.5.1",
+    "joi": "^17.0.0",
+  
+    "fastify": "^3.0.0"  
+  }  
+}

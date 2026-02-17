@@ -1,0 +1,35 @@
+const fastify = require('fastify')({ logger: true });
+
+// Dados da mitologia grega
+const myths = [
+    { id: 1, name: 'Zeus', power: 'Deus do céu e trovão' },
+    { id: 2, name: 'Hera', power: 'Deusa do casamento e da família' },
+    { id: 3, name: 'Poseidon', power: 'Deus do mar' },
+    { id: 4, name: 'Atena', power: 'Deusa da sabedoria e da guerra' },
+    { id: 5, name: 'Hades', power: 'Deus do submundo' }
+];
+
+// Rotas
+fastify.get('/gods', async (request, reply) => {
+    return myths;
+});
+
+fastify.get('/gods/:id', async (request, reply) => {
+    const god = myths.find(m => m.id === parseInt(request.params.id));
+    if (!god) {
+        return reply.status(404).send({ message: 'Deus não encontrado' });
+    }
+    return god;
+});
+
+// Iniciar o servidor
+const start = async () => {
+    try {
+        await fastify.listen(3000);
+        fastify.log.info(`Servidor rodando em http://localhost:3000`);
+    } catch (err) {
+        fastify.log.error(err);
+        process.exit(1);
+    }
+};
+start();
